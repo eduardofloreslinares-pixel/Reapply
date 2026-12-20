@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Preparar el proyecto
         run: |
-          echo "e739dd1a87c120a458ea99c1cc729c45a6e6c6e8e48847f5f1dec1d9966ba743  Reapply-iOS.zip" | shasum -a 256 -c -
+          echo "827d0cdd2a307ee7bdc6fc4f76376951223462befd2f55a7fa09d922ea04b3a4  Reapply-iOS.zip" | shasum -a 256 -c -
           unzip -q Reapply-iOS.zip -d source
       - name: Probar el cálculo de avisos
         working-directory: source
