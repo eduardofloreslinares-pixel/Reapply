@@ -1,4 +1,4 @@
-# Reapply para iPhone
+# Reapply 1.1 para iPhone
 
 SwiftUI · iOS 17 o posterior · Xcode 16 o posterior. Un solo destino. El código de la app usa únicamente frameworks de Apple.
 
@@ -7,12 +7,16 @@ SwiftUI · iOS 17 o posterior · Xcode 16 o posterior. Un solo destino. El códi
 ## Abrir y exportar
 
 1. Abre **Reapply.xcodeproj** en la Mac. Selecciona el esquema Reapply y un iPhone en el simulador. Ejecuta con ⌘R.
-2. Para instalar en tu iPhone, selecciona tu equipo en Signing & Capabilities. Cambia el identificador app.reapply.mobile si tu cuenta requiere uno propio. Si lo cambias, actualiza también el paso de inicio del simulador en el flujo de GitHub.
-3. El flujo **Reapply iOS** valida los cálculos, compila y genera el IPA sin firmar. Encuéntralo como artefacto **Reapply-iPhone** en [Actions](../../actions). El arranque y los avisos en un iPhone se comprueban por separado.
+2. Para instalar en tu iPhone, selecciona tu equipo en Signing & Capabilities. Cambia el identificador app.reapply.mobile si tu cuenta requiere uno propio.
+3. El flujo **Reapply iOS** valida los cálculos, compila y genera el IPA sin firmar. Encuéntralo como artefacto **Reapply-iPhone** en [Actions](../../actions). Los avisos en un iPhone se comprueban por separado.
 
 ## Primer uso
 
-La demostración incluye horarios ficticios y no envía avisos. Toca Demo para empezar de cero o guarda tu primer producto con +. Ese primer guardado sustituye los ejemplos. Activa la campana, configura el intervalo y toca ✓ cada vez que uses el producto. Toca el nombre para editarlo, pausarlo o eliminarlo. Historial permite deshacer el último registro.
+Al abrir Reapply por primera vez, toca **Permitir** en el aviso de iOS. Los recordatorios vienen activados. Si rechazas el permiso, toca la campana para abrir Ajustes y autoriza las notificaciones. Al volver, Reapply comprueba el permiso y programa las revisiones futuras.
+
+La rutina comienza vacía. Toca **Agregar**, elige el tipo de producto, indica el intervalo y guarda. Toca **Ya me apliqué** o ✓ al usarlo. El primer aviso se cuenta desde la aplicación, no desde la creación del producto. Para editarlo o pausarlo, toca el nombre. Para deshacer la última aplicación, abre Historial.
+
+Al actualizar desde 1.0 con el mismo identificador y firma, se descartan los datos que estaban marcados como demostración. Se mantienen los productos y el historial de una rutina personal. No desinstales la versión anterior si deseas conservar tus datos.
 
 Los aros muestran tiempo restante. Al tocar ✓, el próximo aviso se calcula desde el momento del registro. Se programa un único aviso local por producto. Modificar el intervalo recalcula la hora desde el último registro. Con cero minutos solo se registra la aplicación. El modo privado oculta los nombres en los avisos. iOS puede silenciarlos o retrasarlos según los ajustes de concentración y notificaciones.
 
