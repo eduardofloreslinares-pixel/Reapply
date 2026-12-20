@@ -1,0 +1,36 @@
+name: Reapply iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar el proyecto
+        run: |
+          echo "e739dd1a87c120a458ea99c1cc729c45a6e6c6e8e48847f5f1dec1d9966ba743  Reapply-iOS.zip" | shasum -a 256 -c -
+          unzip -q Reapply-iOS.zip -d source
+      - name: Probar el cálculo de avisos
+        working-directory: source
+        run: |
+          xcodebuild -version
+          xcrun swiftc Reapply/Models.swift Checks/main.swift -o "$RUNNER_TEMP/checks"
+          "$RUNNER_TEMP/checks"
+      - name: Compilar para iPhone
+        working-directory: source
+        run: |
+          xcodebuild -project Reapply.xcodeproj -scheme Reapply -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Reapply.app Payload/
+          test -x Payload/Reapply.app/Reapply
+          zip -qry Reapply-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Reapply-iPhone
+          path: source/Reapply-unsigned.ipa
+          if-no-files-found: error
