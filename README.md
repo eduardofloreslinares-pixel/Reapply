@@ -8,7 +8,7 @@ SwiftUI · iOS 17 o posterior · Xcode 16 o posterior. Un solo destino. El códi
 
 1. Abre **Reapply.xcodeproj** en la Mac. Selecciona el esquema Reapply y un iPhone en el simulador. Ejecuta con ⌘R.
 2. Para instalar en tu iPhone, selecciona tu equipo en Signing & Capabilities. Cambia el identificador app.reapply.mobile si tu cuenta requiere uno propio. Si lo cambias, actualiza también el paso de inicio del simulador en el flujo de GitHub.
-3. El flujo **Reapply iOS** valida los cálculos, compila y genera el IPA sin firmar. Encuéntralo como artefacto **Reapply-iPhone** en [Actions](../../actions). Para comprobar el arranque en el simulador, ejecuta el flujo manualmente y activa la opción de simulador.
+3. El flujo **Reapply iOS** valida los cálculos, compila y genera el IPA sin firmar. Encuéntralo como artefacto **Reapply-iPhone** en [Actions](../../actions). El arranque y los avisos en un iPhone se comprueban por separado.
 
 ## Primer uso
 
